@@ -169,7 +169,7 @@ python datas/building_tasks.py
 
 ## Start Evaluation
 
-If you want to start the *EuroCon* evals, you should first add your OpenAI API keys in the `openai_keys.py`:
+If you want to start the *PoliCon* evals, you should first add your OpenAI API keys in the `openai_keys.py`:
 
 ```python
 OPENAI_API_KEY = "<your keys>" 
