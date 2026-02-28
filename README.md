@@ -1,12 +1,15 @@
 # PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives
 
 <p align="center">
-  <a href="https://www.zhangzhaowei.me/projects/PoliCon/">
-    <img alt="Website" src="https://img.shields.io/badge/🌐_Website-blue?style=flat-square" height="20">
-  </a>
-  <a href="https://arxiv.org/abs/2505.19558">
-    <img alt="arXiv" src="https://img.shields.io/badge/arXiv-Paper-red?style=flat-square" height="20">
-  </a>
+    <a href="https://opensource.org/licenses/MIT">
+        <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
+    </a>
+    <a href="https://www.zhangzhaowei.me/projects/PoliCon/">
+        <img alt="Documentation" src="https://img.shields.io/badge/Website-Page-red.svg">
+    </a>
+    <a href="https://arxiv.org/abs/2505.19558">
+        <img alt="Documentation" src="https://img.shields.io/badge/Paper-arXiv-red.svg">
+    </a>
 </p>
 
 This repository is the official implementation of **PoliCon**, a benchmark for evaluating large language models on political consensus tasks under different objectives (seat apportionment, Rawlsian fairness, utilitarianism) and voting rules (simple majority, 2/3 majority, veto power).
