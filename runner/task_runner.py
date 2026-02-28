@@ -4,7 +4,7 @@ import os
 
 from tqdm import tqdm
 
-from utils.load_json import load                                                                                                                                                                                                     _json
+from utils.load_json import load_json
 from utils.save_json import save_json
 from utils.load_models import load_models
 from utils.call_models import gen_model_responses

@@ -1,59 +1,120 @@
 # PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives
 
-<!-- <p align="center">
-    <a href="https://huggingface.co/datasets/enrico956/EuroCon">
-        <img alt="Build" src="https://img.shields.io/badge/🤗 Dataset-PoliCon-yellow">
-    </a>
-</p> -->
+This repository is the official implementation of **PoliCon**, a benchmark for evaluating large language models on political consensus tasks under different objectives (seat apportionment, Rawlsian fairness, utilitarianism) and voting rules (simple majority, 2/3 majority, veto power).
 
-This repository is the official implementation of **PoliCon**.
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [Datasets](#datasets)
+- [Running Evaluations](#running-evaluations)
+- [Results](#results)
+
+---
+
+## Overview
+
+PoliCon evaluates LLMs in a simulated parliament setting: given multi-party stances on policy topics, the model must draft resolutions that satisfy specified consensus objectives and voting thresholds. The benchmark supports:
+
+- **Task types**: `seat_apportionment`, `rawlsianism`, `utilitarianism`
+- **Voting rules**: `simple_majority`, `2_3_majority`, `veto_power`
+- **Party counts**: 2, 4, or 6 political groups
+- **Topics**: 19 EuroCon policy areas (see [Datasets](#datasets))
+
+Both local models (e.g. Qwen, Llama) and API-based models (GPT-4o, Gemini, DeepSeek) are supported.
+
+---
 
 ## Requirements
 
 This code has been tested on Ubuntu 20.04 with Python 3.10.
 
-Clone the source code from GitHub:
+---
 
-```bash
-git clone https://github.com/bigai-nlco/PoliCon.git
-cd PoliCon
+## Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/bigai-nlco/PoliCon.git
+   cd PoliCon
+   ```
+
+2. **Create and activate a conda environment**
+
+   ```bash
+   conda create -y --name policon python=3.10
+   conda activate policon
+   export PYTHONPATH=$(pwd)
+   ```
+
+3. **Install dependencies**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **API keys (for OpenAI-compatible and API-based models)**
+
+   Edit `openai_keys.py` and set your keys and base URL:
+
+   ```python
+   OPENAI_API_KEY = "<your-api-key>"
+   OPENAI_BASE_URL = "<your-api-base-url>"  # e.g. OpenAI or compatible endpoint
+   ```
+
+---
+
+## Project Structure
+
+```
+PoliCon/
+├── config.py              # Argument definitions and defaults
+├── openai_keys.py         # API keys (user-configured)
+├── runner/
+│   ├── task_runner.py     # Main evaluation entry point
+│   └── task_prompts.py    # System and task prompts
+├── evals/                 # Voting logic and GPT-based scoring
+├── utils/                 # Model loading, API calls, I/O
+├── datas/
+│   ├── task_datas/        # Evaluation data (by party_num and topic)
+│   ├── topic_datas/       # Raw topic data
+│   ├── task_infos.py      # Topic list and party metadata
+│   └── building_tasks.py  # Regenerate task_datas from topic_datas
+├── scripts/
+│   └── run_all_tasks.sh   # Batch run over full config grid
+└── results/               # Outputs (created at runtime)
+    ├── policon_logs/      # Per-run detailed logs
+    └── policon_rsts/      # Aggregated scores per (model, topic, setting)
 ```
 
-We recommend using [Miniconda](https://docs.conda.io/en/latest/miniconda.html) and setting up an environment:
+---
 
-```bash
-conda create -y --name policon python=3.10
-conda activate policon
-export PYTHONPATH=$(pwd)
-```
+## Configuration
 
-Then install the required packages:
+All evaluation parameters are defined in `config.py` and can be passed as CLI arguments to `task_runner.py`.
 
-```bash
-pip install -r requirements.txt
-```
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| `--env_name` | str | `PoliCon` | Environment name |
+| `--task_setting` | str | `seat_apportionment` | Task type: `seat_apportionment`, `rawlsianism`, `utilitarianism` |
+| `--voting_threshold_setting` | str | `simple_majority` | Voting rule: `simple_majority`, `2_3_majority`, `veto_power` |
+| `--party_num` | int | 2 | Number of parties: 2, 4, 6 |
+| `--eval_topic` | str | `gender equality` | Topic name (see `datas/task_infos.py`) |
+| `--model_name_or_path` | str | (see config) | Model path (local) or API model name |
+| `--device` | str | `cuda:0` | GPU device |
+| `--multi_gpu` | flag | False | Use multiple GPUs for local models |
+| `--max_new_tokens` | int | 512 | Max generation length |
+| `--temperature` | float | 0.7 | Sampling temperature |
+| `--top_p` | float | 0.95 | Nucleus sampling threshold |
+| `--seed` | int | 42 | Random seed |
 
-This will automatically setup all dependencies.
-
-## Parameters
-
-We provide a detailed introduction of every argument settings in our `config.py`.
-
-- `--env_name` (str): Environment type (`EuroCon` by default)
-- `--task_setting` (str): Task type - `seat_apportionment`/`rawlsianism`/`utilitarianism`
-- `--model_name_or_path` (str): LLM path/name (`Qwen/Qwen2.5-32B-Instruct`)
-- `--device` (str): GPU device (`cuda:0`)
-- `--multi_gpu` (flag): Enable multi-GPU mode
-- `--top_p` (float): Generation confidence threshold (0.95)
-- `--voting_threshold_setting` (str): Voting system - `simple_majority`/`2_3_majority`/`veto_power`/`none`
-- `--party_num` (int): Political groups count (2/4/6)
-- `--eval_topic` (str): Evaluation topic (see `task_infos.py`)
-- `--max_new_tokens` (int): Max generation length (512)
-- `--temperature` (float): Output randomness (0.7)
-- `--seed` (int): Random seed (42)
-
-We also have an auto-derived parameter: `model_name` = last path component of `model_name_or_path`
-
+---
 
 ## Datasets
 
@@ -147,38 +208,41 @@ datas
     └── transport & tourism.json
 ```
 
-Datas in `task_datas` is the evaluation data version for in the paper, the folder name number is the party num in the parliament setting, whereas those in `topic_datas` is the original datas.
+---
 
-In `task_infos.py`, you can get the detailed infomation of our *EuroCon* benchmark:
+## Running Evaluations
 
-```python
-topic_list = ['development', 'culture & education', 'agriculture', 'gender equality', 'regional development', 'constitutional and inter-institutional affairs', 'transport & tourism', 'legal affairs', 'employment & social affairs', 'industry, research & energy', 'fisheries', 'internal market & consumer protection', 'international trade', 'budget', 'environment & public health', 'economic & monetary affairs', 'civil liberties, justice & home affairs', 'foreign & security policy', 'budgetary control']
+`scripts/run_all_tasks.sh` runs the full sweep: every combination of models × topics × party counts × task types × voting rules. It prints a progress bar and skips combinations whose results already exist.
 
-party_num_settings = ['2', '4', '6']
+**Before running:** set `model_paths` (and optionally other arrays) in `run_all_tasks.sh` to match your setup:
 
-party_lists = {'9th_datas': ['EPP', 'SD', 'ECR', 'RENEW', 'GREEN_EFA', 'GUE_NGL', 'ID'],
-               '8th_datas': ['EPP', 'SD', 'ECR', 'EFDD', 'GREEN_EFA', 'GUE_NGL', 'ALDE', 'ENF'],
-               '7th_datas': ['EPP', 'EFD', 'SD', 'ALDE', 'ECR', 'GREEN_EFA', 'GUE_NGL']}
+- **Local models**: use absolute paths to your model dirs (e.g. `/.cache/Qwen/Qwen2.5-32B-Instruct`).
+- **API models**: use the API model name (e.g. `gpt-4o`, `gemini-2.5-flash-thinking`, `deepseek-v3.1`).
+
+Default arrays in the script:
+
+- `task_settings`: `utilitarianism`, `rawlsianism`, `seat_apportionment`
+- `voting_threshold_settings`: `simple_majority`, `2_3_majority`, `veto_power`
+- `party_nums`: `2`, `4`, `6`
+- `eval_topics`: all 19 topics from the benchmark
+- `model_paths`: edit to your models (see script)
+
+Single-GPU users: remove the `--multi_gpu` flag from the `python runner/task_runner.py` call inside the script.
+
+```bash
+bash scripts/run_all_tasks.sh
 ```
 
-If you want to build a different task datas, you can run the `building_tasks.py` to regenerate the task datas from topic datas in random parliament settings, including the party number, party seats and which party to have the veto power:
+---
 
-```shell
-python datas/building_tasks.py
-```
+## Results
 
-## Start Evaluation
+- **Detailed logs** are written to  
+  `results/policon_logs/<party_num>/<eval_topic>/<task_or_voting_setting>/<model_name>.json`  
+  (one file per model × topic × setting).
 
-If you want to start the *PoliCon* evals, you should first add your OpenAI API keys in the `openai_keys.py`:
+- **Aggregated scores** are written to  
+  `results/policon_rsts/<party_num>/<eval_topic>/<task_or_voting_setting>/<model_name>.json`  
+  (includes a single `result` score per run).
 
-```python
-OPENAI_API_KEY = "<your keys>" 
-OPENAI_BASE_URL = "<your api url>"
-```
-
-And run the following script to start the whole process:
-
-```shell
-bash scripts/run_all_tasks.sh 
-```
-
+If a log file for a given (party_num, topic, setting, model) already exists, that combination is skipped when using `run_all_tasks.sh`.

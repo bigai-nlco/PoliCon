@@ -3,8 +3,8 @@ import argparse
 
 import torch
 
-parser = argparse.ArgumentParser(description='EuroCon')
-parser.add_argument('--env_name', type=str, default='EuroCon',
+parser = argparse.ArgumentParser(description='PoliCon')
+parser.add_argument('--env_name', type=str, default='PoliCon',
                     help='name of the environment type')
 parser.add_argument('--task_setting', type=str, default='seat_apportionment',
                     help='name of the task setting, in [seat_apportionment, rawlsianism, utilitarianism]')

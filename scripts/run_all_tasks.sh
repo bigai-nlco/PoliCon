@@ -1,7 +1,7 @@
-voting_threshold_settings=("simple_majority")
-task_settings=("utilitarianism") 
-party_nums=(4)
-eval_topics=("constitutional and inter-institutional affairs")
+voting_threshold_settings=("simple_majority" "2_3_majority" "veto_power")
+task_settings=("utilitarianism" "rawlsianism" "seat_apportionment") 
+party_nums=(2 4 6)
+eval_topics=("development" "culture & education" "agriculture" "gender equality" "regional development" "constitutional and inter-institutional affairs" "transport & tourism" "legal affairs" "employment & social affairs" "industry, research & energy" "fisheries" "internal market & consumer protection" "international trade" "budget" "environment & public health" "economic & monetary affairs" "civil liberties, justice & home affairs" "foreign & security policy" "budgetary control")
 
 model_paths=("/.cache/Qwen/Qwen2.5-32B-Instruct" "/.cache/Qwen/Qwen2.5-72B-Instruct" "/.cache/meta-llama/Llama-3.3-70B-Instruct" "gemini-2.5-flash-thinking" "gpt-4o" "deepseek-v3.1")
 
