@@ -13,7 +13,7 @@ def gen_chatgpt_outputs(sysprompt = "You are a helpful assistant.", prompt = '',
     while True:
         try:
             completion = OpenAI(api_key = OPENAI_API_KEY, base_url = OPENAI_BASE_URL).chat.completions.create(
-                                    model = "gemini-3-flash-preview", 
+                                    model = "gpt-4o-mini-2024-07-18", 
                                     messages = [
                                         {"role": "system", "content": sysprompt},
                                         {"role": "user", "content": f"{prompt}"}
