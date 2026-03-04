@@ -1,4 +1,4 @@
-# PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives
+<h1 align="center">PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives</h1>
 
 <p align="center">
     <a href="https://opensource.org/licenses/MIT">
@@ -258,3 +258,19 @@ bash scripts/run_all_tasks.sh
   (includes a single `result` score per run).
 
 If a log file for a given (party_num, topic, setting, model) already exists, that combination is skipped when using `run_all_tasks.sh`.
+
+---
+
+## Citation
+
+If you find PoliCon useful in your research, please cite our paper:
+
+```bibtex
+@inproceedings{zhang2026policon,
+    title={PoliCon: Evaluating {LLM}s on Achieving Diverse Political Consensus Objectives},
+    author={Zhaowei Zhang and Xiaobo Wang and Minghua Yi and Mengmeng Wang and Fengshuo Bai and Zilong Zheng and Yipeng Kang and Yaodong Yang},
+    booktitle={The Fourteenth International Conference on Learning Representations},
+    year={2026},
+    url={https://openreview.net/forum?id=MHlwNs9k1Y}
+}
+```
