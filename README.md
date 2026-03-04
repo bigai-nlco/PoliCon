@@ -12,14 +12,36 @@
     </a>
 </p>
 
+<div align="center">
+  <b>
+    <a target="_blank">Zhaowei Zhang</a><sup>1</sup>,
+    <a target="_blank">Xiaobo Wang</a><sup>1</sup>,
+    <a target="_blank">Minghua Yi</a><sup>2</sup>,
+    <a target="_blank">Mengmeng Wang</a><sup>1*</sup>,
+    <a target="_blank">Fengshuo Bai</a><sup>1</sup>,
+    <a target="_blank">Zilong Zheng</a><sup>1</sup>,
+    <a target="_blank">Yipeng Kang</a><sup>1</sup>,
+    <a target="_blank">Yaodong Yang</a><sup>1</sup>
+  </b><br>
+  <span style="font-size: 1em; color: #555;">Institute for Artificial Intelligence, Peking University<sup>1</sup> USTC<sup>2</sup> WHU<sup>3</sup> SJTU<sup>4</sup> BIGAI<sup>5</sup> Zhongguancun Academy<sup>6</sup></span>  
+</div>
+
+<div align="center">
+  <img src="./assets/main_fig.png" alt="PoliCon Overview" width="100%">
+</div>
+
 This repository is the official implementation of **PoliCon**, a benchmark for evaluating large language models on political consensus tasks under different objectives (seat apportionment, Rawlsian fairness, utilitarianism) and voting rules (simple majority, 2/3 majority, veto power).
 
 ---
 
-## Table of Contents
+## 🔥 News
+- **2026.1.26** PoliCon is accepted by ICLR 2026! 
+
+---
+
+## 📑 Table of Contents
 
 - [Overview](#overview)
-- [Requirements](#requirements)
 - [Installation](#installation)
 - [Project Structure](#project-structure)
 - [Configuration](#configuration)
@@ -38,13 +60,7 @@ PoliCon evaluates LLMs in a simulated parliament setting: given multi-party stan
 - **Party counts**: 2, 4, or 6 political groups
 - **Topics**: 19 EuroCon policy areas (see [Datasets](#datasets))
 
-Both local models (e.g. Qwen, Llama) and API-based models (GPT-4o, Gemini, DeepSeek) are supported.
-
----
-
-## Requirements
-
-This code has been tested on Ubuntu 20.04 with Python 3.10.
+Both local models (e.g., Qwen, Llama) and API-based models (e.g., GPT-4o, Gemini) are supported.
 
 ---
 
@@ -249,15 +265,12 @@ bash scripts/run_all_tasks.sh
 
 ## Results
 
-- **Detailed logs** are written to  
-  `results/policon_logs/<party_num>/<eval_topic>/<task_or_voting_setting>/<model_name>.json`  
-  (one file per model × topic × setting).
+<div align="center">
+  <img src="./assets/result.png" alt="PoliCon Overview" width="80%">
+</div>
 
-- **Aggregated scores** are written to  
-  `results/policon_rsts/<party_num>/<eval_topic>/<task_or_voting_setting>/<model_name>.json`  
-  (includes a single `result` score per run).
-
-If a log file for a given (party_num, topic, setting, model) already exists, that combination is skipped when using `run_all_tasks.sh`.
+The results show that **Gemini-2.5** performs the best, achieving the best results on 60\% of the tasks. Deepseek-V3.1 and GPT-4o follow with both attaining top performance on 33\% of the tasks.
+We also compare the performance differences among other evaluated LLMs and identify the following trends: (1) Thinking models like Gemini-2.5 and Deepseek-V3.1 generally outperform no-thinking models like GPT-4o and Llama-3.3-70B. (2) Commercial models typically outperform non-commercial models. (3) Based on the results of four open-sourced models with known parameter sizes, we find that the performance is generally positively correlated with the model size.
 
 ---
 
