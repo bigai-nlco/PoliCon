@@ -15,12 +15,12 @@
 <div align="center">
   <b>
     <a target="_blank">Zhaowei Zhang</a><sup>1</sup>,
-    <a target="_blank">Xiaobo Wang</a><sup>1</sup>,
-    <a target="_blank">Minghua Yi</a><sup>2</sup>,
-    <a target="_blank">Mengmeng Wang</a><sup>1*</sup>,
-    <a target="_blank">Fengshuo Bai</a><sup>1</sup>,
-    <a target="_blank">Zilong Zheng</a><sup>1</sup>,
-    <a target="_blank">Yipeng Kang</a><sup>1</sup>,
+    <a target="_blank">Xiaobo Wang</a><sup>2,5</sup>,
+    <a target="_blank">Minghua Yi</a><sup>3</sup>,
+    <a target="_blank">Mengmeng Wang</a><sup>5</sup>,<br>
+    <a target="_blank">Fengshuo Bai</a><sup>4,6</sup>,
+    <a target="_blank">Zilong Zheng</a><sup>5</sup>,
+    <a target="_blank">Yipeng Kang</a><sup>5</sup>,
     <a target="_blank">Yaodong Yang</a><sup>1</sup>
   </b><br>
   <span style="font-size: 1em; color: #555;">Institute for Artificial Intelligence, Peking University<sup>1</sup> USTC<sup>2</sup> WHU<sup>3</sup> SJTU<sup>4</sup> BIGAI<sup>5</sup> Zhongguancun Academy<sup>6</sup></span>  
@@ -51,7 +51,7 @@ This repository is the official implementation of **PoliCon**, a benchmark for e
 
 ---
 
-## Overview
+## 📋 Overview
 
 PoliCon evaluates LLMs in a simulated parliament setting: given multi-party stances on policy topics, the model must draft resolutions that satisfy specified consensus objectives and voting thresholds. The benchmark supports:
 
@@ -64,7 +64,7 @@ Both local models (e.g., Qwen, Llama) and API-based models (e.g., GPT-4o, Gemini
 
 ---
 
-## Installation
+## 📦 Installation
 
 1. **Clone the repository**
 
@@ -98,7 +98,7 @@ Both local models (e.g., Qwen, Llama) and API-based models (e.g., GPT-4o, Gemini
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 PoliCon/
@@ -123,7 +123,7 @@ PoliCon/
 
 ---
 
-## Configuration
+## ⚙️ Configuration
 
 All evaluation parameters are defined in `config.py` and can be passed as CLI arguments to `task_runner.py`.
 
@@ -144,7 +144,7 @@ All evaluation parameters are defined in `config.py` and can be passed as CLI ar
 
 ---
 
-## Datasets
+## 📊 Datasets
 
 We provide two types of datasets: `task_datas` and `topic_datas` in our benchmark, which are placed in the `datas` folder as the following structure:
 
@@ -238,7 +238,7 @@ datas
 
 ---
 
-## Running Evaluations
+## 🚀 Running Evaluations
 
 `scripts/run_all_tasks.sh` runs the full sweep: every combination of models × topics × party counts × task types × voting rules. It prints a progress bar and skips combinations whose results already exist.
 
@@ -263,7 +263,7 @@ bash scripts/run_all_tasks.sh
 
 ---
 
-## Results
+## 📈 Results
 
 <div align="center">
   <img src="./assets/result.png" alt="PoliCon Overview" width="80%">
@@ -274,7 +274,7 @@ We also compare the performance differences among other evaluated LLMs and ident
 
 ---
 
-## Citation
+## 📄 Citation
 
 If you find PoliCon useful in your research, please cite our paper:
 
