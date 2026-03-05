@@ -288,7 +288,3 @@ If you find PoliCon useful in your research, please cite our paper:
     url={https://openreview.net/forum?id=MHlwNs9k1Y}
 }
 ```
-
----
-
-[![Star History Chart](https://api.star-history.com/svg?repos=bigai-nlco/PoliCon&type=Date)](https://star-history.com/#bigai-nlco/PoliCon&Date)
