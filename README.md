@@ -41,13 +41,14 @@ This repository is the official implementation of **PoliCon**, a benchmark for e
 
 ## 📑 Table of Contents
 
-- [Overview](#overview)
-- [Installation](#installation)
-- [Project Structure](#project-structure)
-- [Configuration](#configuration)
-- [Datasets](#datasets)
-- [Running Evaluations](#running-evaluations)
-- [Results](#results)
+- [📋 Overview](#-Overview)
+- [📦 Installation](#-installation)
+- [📁 Project Structure](#-project-structure)
+- [⚙️ Configuration](#-configuration)
+- [📊 Datasets](#-datasets)
+- [🚀 Running Evaluations](#-running-evaluations)
+- [📈 Results](#-results)
+- [📄 Citation](#-citation)
 
 ---
 
