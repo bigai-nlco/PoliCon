@@ -62,7 +62,7 @@ PoliCon evaluates LLMs in a simulated parliament setting: given multi-party stan
 - **Task types**: `seat_apportionment`, `rawlsianism`, `utilitarianism`
 - **Voting rules**: `simple_majority`, `2_3_majority`, `veto_power`
 - **Party counts**: 2, 4, or 6 political groups
-- **Topics**: 19 EuroCon policy areas (see [Datasets](#datasets))
+- **Topics**: 19 PoliCon policy areas (see [Datasets](#datasets))
 
 Both local models (e.g., Qwen, Llama) and API-based models (e.g., GPT-4o, Gemini) are supported.
 
