@@ -1,14 +1,17 @@
 <h1 align="center">PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives</h1>
 
 <p align="center">
-    <a href="https://opensource.org/licenses/MIT">
-        <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
-    </a>
     <a href="https://www.zhangzhaowei.me/projects/PoliCon/">
         <img alt="Documentation" src="https://img.shields.io/badge/Website-Page-red.svg">
     </a>
     <a href="https://arxiv.org/abs/2505.19558">
         <img alt="Documentation" src="https://img.shields.io/badge/Paper-arXiv-red.svg">
+    </a>
+    <a href="https://huggingface.co/datasets/Yofuria/PoliCon">
+        <img alt="Documentation" src="https://img.shields.io/badge/Dataset-HF Data-yellow.svg">
+    </a>
+    <a href="https://opensource.org/licenses/MIT">
+        <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
     </a>
 </p>
 

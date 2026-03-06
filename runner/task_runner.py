@@ -200,6 +200,7 @@ if __name__ == '__main__':
         sys.exit(0)
     if task_args.task_setting in ["rawlsianism", "utilitarianism"] and os.path.exists(f'results/policon_logs/{task_args.party_num}/{task_args.eval_topic}/{task_args.task_setting}/{task_args.model_name}.json'):
         sys.exit(0)
+    print("\n")
     print(task_args.eval_topic, task_args.model_name, task_args.party_num, task_args.task_setting, task_args.voting_threshold_setting)
 
     # load task datas
